@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Number Base Converter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 50px;
+    }
+    .converter {
+      max-width: 400px;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0;
+      font-size: 16px;
+    }
+    .output {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="converter">
+    <h2>Number Base Converter</h2>
+    <input type="text" id="inputNumber" placeholder="Enter decimal, binary (0b...), or hex (0x...)">
+    <div class="output">
+      <p>Decimal: <span id="decimalOutput">-</span></p>
+      <p>Binary: <span id="binaryOutput">-</span></p>
+      <p>Hexadecimal: <span id="hexOutput">-</span></p>
+    </div>
+  </div>
+
+  <script>
+    const inputField = document.getElementById("inputNumber");
+
+    inputField.addEventListener("input", convert);
+
+    function convert() {
+      const input = inputField.value.trim();
+
+      if (!input) {
+        resetOutputs();
+        return;
+      }
+
+      let num;
+
+      if (input.startsWith("0b")) {
+        num = parseInt(input.slice(2), 2);
+      } else if (input.startsWith("0x")) {
+        num = parseInt(input.slice(2), 16);
+      } else if (/^[01]+$/.test(input)) {
+        // if only 0s and 1s, treat as binary
+        num = parseInt(input, 2);
+      } else if (/^[0-9]+$/.test(input)) {
+        // decimal number
+        num = parseInt(input, 10);
+      } else {
+        resetOutputs();
+        return;
+      }
+
+      if (isNaN(num)) {
+        resetOutputs();
+        return;
+      }
+
+      document.getElementById("decimalOutput").innerText = num.toString(10);
+      document.getElementById("binaryOutput").innerText = "0b" + num.toString(2);
+      document.getElementById("hexOutput").innerText = "0x" + num.toString(16).toUpperCase();
+    }
+
+    function resetOutputs() {
+      document.getElementById("decimalOutput").innerText = "-";
+      document.getElementById("binaryOutput").innerText = "-";
+      document.getElementById("hexOutput").innerText = "-";
+    }
+  </script>
+</body>
+</html>
+
